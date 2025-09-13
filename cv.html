@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karim Hussen Patatas Hassam dos Santos - CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-info h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header-info .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .content {
+            padding: 0 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #e74c3c;
+        }
+
+        .experience-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #3498db;
+        }
+
+        .experience-item.current {
+            border-left-color: #e74c3c;
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .job-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .company {
+            font-size: 1.1em;
+            color: #3498db;
+            font-weight: 500;
+        }
+
+        .period {
+            background: #ecf0f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            white-space: nowrap;
+        }
+
+        .period.current {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .job-description {
+            margin: 15px 0;
+        }
+
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-description li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .job-description li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .technologies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tech-tag {
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .skill-category h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-item {
+            background: #34495e;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+
+        .education-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .education-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .education-institution {
+            color: #3498db;
+            font-size: 0.9em;
+        }
+
+        .languages {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .language-level {
+            background: #27ae60;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                font-size: 12px;
+                line-height: 1.4;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: none;
+                margin: 0;
+            }
+
+            .print-button {
+                display: none;
+            }
+
+            .header {
+                background: white;
+                color: #333;
+                padding: 20px;
+                border-bottom: 2px solid #2c3e50;
+            }
+
+            .profile-photo {
+                width: 100px;
+                height: 100px;
+                border: 2px solid #333;
+            }
+
+            .header-info h1 {
+                font-size: 1.8em;
+                color: #2c3e50;
+            }
+
+            .header-info .subtitle {
+                color: #666;
+            }
+
+            .contact-info a {
+                color: #333 !important;
+                text-decoration: none;
+            }
+
+            .main-content {
+                display: block;
+                padding: 20px;
+                gap: 0;
+            }
+
+            .sidebar {
+                background: white;
+                padding: 0;
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+
+            .content {
+                padding: 0;
+            }
+
+            .section {
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+
+            .section h2 {
+                font-size: 1.3em;
+                color: #2c3e50;
+                border-bottom: 1px solid #333;
+                margin-bottom: 10px;
+            }
+
+            .section h2::after {
+                display: none;
+            }
+
+            .experience-item {
+                background: white;
+                box-shadow: none;
+                border: 1px solid #ddd;
+                border-left: 3px solid #2c3e50;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+
+            .experience-item.current {
+                border-left-color: #e74c3c;
+            }
+
+            .job-title {
+                font-size: 1.1em;
+            }
+
+            .company {
+                color: #333;
+            }
+
+            .period {
+                background: #f5f5f5;
+                color: #333;
+            }
+
+            .period.current {
+                background: #333;
+                color: white;
+            }
+
+            .tech-tag {
+                background: #f0f0f0;
+                color: #333;
+                border: 1px solid #ddd;
+                font-size: 0.7em;
+            }
+
+            .skill-item {
+                background: #f0f0f0;
+                color: #333;
+                border: 1px solid #ddd;
+                font-size: 0.7em;
+            }
+
+            .education-item {
+                background: white;
+                box-shadow: none;
+                border: 1px solid #ddd;
+                padding: 10px;
+            }
+
+            .language-item {
+                background: white;
+                border: 1px solid #ddd;
+            }
+
+            .language-level {
+                background: #333;
+                color: white;
+            }
+
+            .skills-grid {
+                display: block;
+            }
+
+            .skill-category {
+                margin-bottom: 15px;
+            }
+
+            .languages {
+                display: block;
+            }
+
+            .language-item {
+                margin-bottom: 5px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .job-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .contact-info {
+                justify-content: center;
+            }
+
+            .languages {
+                grid-template-columns: 1fr;
+            }
+
+            .print-button {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 20px auto;
+                display: block;
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Imprimir PDF</button>
+    <div class="container">
+        <header class="header">
+            <img src="1000006385.jpg" alt="Karim Hussen Patatas Hassam dos Santos" class="profile-photo">
+            <div class="header-info">
+                <h1>Karim Hussen Patatas Hassam dos Santos</h1>
+                <div class="subtitle">Full Stack Developer</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>dr.karim.patatas@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>+351 925 542 328</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Fafe, Portugal</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>💼</span>
+                        <a href="https://linkedin.com/in/k-patatas" style="color: white;">LinkedIn</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>🔗</span>
+                        <a href="https://github.com/Sen2pi" style="color: white;">GitHub</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>🌐</span>
+                        <a href="https://portfoliokarimsantos.vercel.app" style="color: white;">Portfolio</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="section">
+                    <h2>Technical Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h3>Languages & Frameworks</h3>
+                            <div class="skill-list">
+                                <span class="skill-item">Java</span>
+                                <span class="skill-item">Spring Boot</span>
+                                <span class="skill-item">Python</span>
+                                <span class="skill-item">Django</span>
+                                <span class="skill-item">JavaScript</span>
+                                <span class="skill-item">React</span>
+                                <span class="skill-item">React Native</span>
+                                <span class="skill-item">Node.js</span>
+                                <span class="skill-item">TypeScript</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h3>Databases</h3>
+                            <div class="skill-list">
+                                <span class="skill-item">PostgreSQL</span>
+                                <span class="skill-item">MySQL</span>
+                                <span class="skill-item">Advanced SQL</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <h3>Infrastructure & DevOps</h3>
+                            <div class="skill-list">
+                                <span class="skill-item">Linux</span>
+                                <span class="skill-item">Docker</span>
+                                <span class="skill-item">Kubernetes</span>
+                                <span class="skill-item">Git</span>
+                                <span class="skill-item">CI/CD</span>
+                                <span class="skill-item">NGINX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Languages</h2>
+                    <div class="languages">
+                        <div class="language-item">
+                            <span>Portuguese</span>
+                            <span class="language-level">Native</span>
+                        </div>
+                        <div class="language-item">
+                            <span>English</span>
+                            <span class="language-level">Native</span>
+                        </div>
+                        <div class="language-item">
+                            <span>French</span>
+                            <span class="language-level">C2</span>
+                        </div>
+                        <div class="language-item">
+                            <span>Spanish</span>
+                            <span class="language-level">B2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Education</h2>
+                    <div class="education-item">
+                        <div class="education-title">Master's in Computer Engineering and Web Technologies</div>
+                        <div class="education-institution">Universidade Aberta (ongoing)</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-title">Bachelor's in Computer Engineering</div>
+                        <div class="education-institution">Universidade da Maia (2022–2025)</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-title">Full Stack Developer</div>
+                        <div class="education-institution">Microsoft & IBM via Coursera (2025)</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="education-title">CyberSecurity Professional</div>
+                        <div class="education-institution">Google via Coursera (2024)</div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="section">
+                    <h2>Professional Profile</h2>
+                    <p style="font-size: 1.1em; line-height: 1.8; color: #555; text-align: justify;">
+                        Fullstack Developer driven by a constant desire to learn, evolve, and push my own boundaries every day. 
+                        Beyond technical skills in React Native, Java, Spring/Spring Boot, Linux, and Django, I am deeply committed 
+                        to continuously expanding my knowledge in system integration, full stack web development, and the latest 
+                        practices and architectures. Curious and proactive, I view each project as an opportunity to grow, 
+                        experiment with new solutions, and contribute to the ongoing improvement of teams and products.
+                    </p>
+                </div>
+
+                <div class="section">
+                    <h2>Professional Experience</h2>
+                    
+                    <!-- Deloitte Experience - Most Recent -->
+                    <div class="experience-item current">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Full Stack Developer</div>
+                                <div class="company">Deloitte</div>
+                            </div>
+                            <div class="period current">August 2025 - Present</div>
+                        </div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Participation in digital transformation project focused on GuideWire</li>
+                                <li>Worked on conversion and migration of legacy systems</li>
+                                <li>Development and integration of services using Java and Spring Boot</li>
+                                <li>Collaboration with international team on insurance financial solutions</li>
+                            </ul>
+                        </div>
+                        <div class="technologies">
+                            <span class="tech-tag">GuideWire</span>
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">Migration</span>
+                            <span class="tech-tag">Insurance Systems</span>
+                            <span class="tech-tag">API Integration</span>
+                            <span class="tech-tag">Git</span>
+                            <span class="tech-tag">Jira</span>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Full Stack Developer</div>
+                                <div class="company">KPS Portugal</div>
+                            </div>
+                            <div class="period">March 2021 - Present</div>
+                        </div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Led development of web and mobile solutions for French-speaking call center, improving customer response times by 35%</li>
+                                <li>Implemented robust back-end APIs using Java (Spring Boot) and Node.js; enhanced front-end experience with React</li>
+                                <li>Introduced CI/CD pipelines with Docker and Kubernetes, reducing deployment time by 50%</li>
+                                <li>Collaborated with cross-functional teams and provided technical guidance in a multilingual environment</li>
+                            </ul>
+                        </div>
+                        <div class="technologies">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Docker</span>
+                            <span class="tech-tag">Kubernetes</span>
+                            <span class="tech-tag">CI/CD</span>
+                            <span class="tech-tag">API</span>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Technical Manager</div>
+                                <div class="company">KPS Portugal</div>
+                            </div>
+                            <div class="period">March 2016 - March 2021</div>
+                        </div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Leadership of multidisciplinary teams and operational management of contact center with up to 50 employees</li>
+                                <li>Development of proprietary platform integrating management of towing companies and contact center</li>
+                                <li>Implementation of web and mobile solutions in Django and React Native</li>
+                                <li>Management of Linux infrastructure and networks, ensuring high availability and security</li>
+                            </ul>
+                        </div>
+                        <div class="technologies">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Linux</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Python</span>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Application Support Engineer</div>
+                                <div class="company">Natixis</div>
+                            </div>
+                            <div class="period">2022</div>
+                        </div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Support for critical banking applications</li>
+                                <li>Monitoring of automated processes (Java/Shell Script)</li>
+                                <li>Troubleshooting and system documentation</li>
+                                <li>Collaboration with international teams</li>
+                            </ul>
+                        </div>
+                        <div class="technologies">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Shell Script</span>
+                            <span class="tech-tag">Linux</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Apple Support Specialist</div>
+                                <div class="company">Apple</div>
+                            </div>
+                            <div class="period">2018 - 2020</div>
+                        </div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Specialized technical support for Apple products (iPhone, iPad, Mac, Apple Watch, AirPods)</li>
+                                <li>Training and mentoring of new technical support specialists</li>
+                                <li>Collaboration with engineering teams for identification and resolution of critical bugs</li>
+                                <li>Development of technical documentation and troubleshooting guides</li>
+                            </ul>
+                        </div>
+                        <div class="technologies">
+                            <span class="tech-tag">iOS</span>
+                            <span class="tech-tag">macOS</span>
+                            <span class="tech-tag">Technical Support</span>
+                            <span class="tech-tag">Troubleshooting</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
